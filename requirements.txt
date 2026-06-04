@@ -1,0 +1,8 @@
+flask==3.1.2
+flask-cors==5.0.1
+requests==2.32.4
+lxml==6.1.1
+openpyxl==3.1.5
+numpy==2.3.5
+scipy==1.16.3
+beautifulsoup4==4.13.5

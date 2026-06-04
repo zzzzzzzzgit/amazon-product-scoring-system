@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 420px; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 13px; color: #111; padding: 12px; }
+h1 { font-size: 15px; margin-bottom: 10px; color: #232f3e; border-bottom: 2px solid #f90; padding-bottom: 6px; }
+h1 span { color: #f90; }
+
+.section { margin-bottom: 10px; padding: 8px; background: #f8f9fa; border-radius: 6px; }
+.section label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 12px; color: #555; }
+.section input, .section select { width: 100%; padding: 6px 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; }
+
+.btn-row { display: flex; gap: 6px; margin-bottom: 8px; }
+.btn { flex: 1; padding: 8px; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
+.btn:hover { opacity: 0.85; }
+.btn-primary { background: #f90; color: #111; }
+.btn-secondary { background: #232f3e; color: #fff; }
+.btn-outline { background: #fff; color: #232f3e; border: 1px solid #ddd; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+#status { padding: 6px 10px; border-radius: 4px; margin-bottom: 8px; font-size: 12px; display: none; }
+#status.info { display: block; background: #e3f2fd; color: #1565c0; }
+#status.success { display: block; background: #e8f5e9; color: #2e7d32; }
+#status.error { display: block; background: #ffebee; color: #c62828; }
+
+#results { max-height: 300px; overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 11px; }
+th { background: #232f3e; color: #fff; padding: 4px 6px; text-align: left; position: sticky; top: 0; }
+td { padding: 3px 6px; border-bottom: 1px solid #eee; }
+tr:hover { background: #fff8e1; }
+.score-high { color: #2e7d32; font-weight: bold; }
+.score-mid { color: #f57f17; }
+.score-low { color: #c62828; }
+
+#server-status { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+.status-up { background: #4caf50; }
+.status-down { background: #f44336; }
+</style>
+</head>
+<body>
+
+<h1><span>📦</span> 亚马逊跟卖选品助手</h1>
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+  <div>
+    <span id="server-status" class="status-down"></span>
+    <span id="server-text" style="font-size:11px;color:#888;">服务端未连接</span>
+  </div>
+  <div style="font-size:11px;color:#666;">
+    产品: <span id="stat-products">0</span> | 锚点: <span id="stat-anchors">0</span>
+  </div>
+</div>
+
+<div class="section">
+  <label>采集模式</label>
+  <select id="mode">
+    <option value="category">类目扫描</option>
+    <option value="fission">跟卖裂变</option>
+    <option value="detail">详情补全</option>
+  </select>
+</div>
+
+<div class="section" id="cat-section">
+  <label>类目URL（当前页面自动填充）</label>
+  <input type="text" id="category-url" placeholder="https://www.amazon.co.uk/s?node=...">
+  <div style="display:flex;gap:8px;margin-top:6px;">
+    <div style="flex:1">
+      <label>站点</label>
+      <select id="site">
+        <option value="UK">UK</option>
+        <option value="DE">DE</option>
+        <option value="CA">CA</option>
+        <option value="US">US</option>
+        <option value="SA">SA</option>
+      </select>
+    </div>
+    <div style="flex:1">
+      <label>最大页数</label>
+      <input type="number" id="max-pages" value="3" min="1" max="10">
+    </div>
+  </div>
+</div>
+
+<div class="section" id="asin-section" style="display:none;">
+  <label>种子ASIN</label>
+  <input type="text" id="seed-asin" placeholder="B07YNSS9X2">
+  <div style="display:flex;gap:8px;margin-top:6px;">
+    <div style="flex:1">
+      <label>最大商品数</label>
+      <input type="number" id="max-products" value="50" min="10" max="200">
+    </div>
+    <div style="flex:1">
+      <label>裂变深度</label>
+      <input type="number" id="depth" value="1" min="1" max="3">
+    </div>
+  </div>
+</div>
+
+<div class="btn-row">
+  <button class="btn btn-primary" id="btn-start">开始采集</button>
+  <button class="btn btn-secondary" id="btn-export">导出Excel</button>
+</div>
+
+<div class="btn-row">
+  <button class="btn btn-outline" id="btn-score">机器评分</button>
+  <button class="btn btn-outline" id="btn-daily">每日快照</button>
+</div>
+
+<div id="status"></div>
+
+<div id="results">
+  <div style="text-align:center;padding:20px;color:#aaa;">点击"开始采集"或"导出"查看数据</div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
